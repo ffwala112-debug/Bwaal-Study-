@@ -12,6 +12,7 @@ jobs:
       - run: |
           unzip -o BwaalStudy.zip -d extracted
           cp -rf extracted/*/* . 2>/dev/null || cp -rf extracted/* .
+          sed -i 's/var mode/var mode\n        private set/' app/src/main/java/com/bwaalstudy/app/Timer.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
