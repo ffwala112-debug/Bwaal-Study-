@@ -9,7 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o BwaalStudy.zip
+      - run: |
+          unzip -o BwaalStudy.zip -d extracted
+          cp -rf extracted/*/* . 2>/dev/null || cp -rf extracted/* .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
